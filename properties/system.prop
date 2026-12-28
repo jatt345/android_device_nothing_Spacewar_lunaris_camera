@@ -22,6 +22,9 @@ ro.sf.blurs_are_expensive=1
 # Camera
 camera.disable_zsl_mode=true
 ro.com.google.lens.oem_camera_package=com.nothing.camera
+ro.camerax.extensions.enabled=true
+vendor.camera.aux.packagelist=org.codeaurora.snapcam,com.nothing.ois.cal,com.nothing.camera
+persist.vendor.camera.privapp.list=org.codeaurora.snapcam,com.nothing.camera
 
 # CNE
 persist.vendor.cne.feature=1
@@ -111,5 +114,5 @@ persist.timed.enable=true
 ro.vendor.qti.va_aosp.support=1
 
 # Nt Feature
-ro.build.nothing.feature.base=0x4458438124a040126b4247b97ffL
-ro.build.nothing.feature.diff.device.Spacewar=0x8a0042a4041a032c34800L
+ro.build.nothing.feature.base=0xe24800001004458438124a040106b4247b97ffL
+ro.build.nothing.feature.diff.device.Spacewar=0x82000000440000401aa4142ac041a032c34800L
