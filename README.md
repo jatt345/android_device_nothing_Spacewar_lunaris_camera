@@ -30,6 +30,14 @@ Cross-checked directly against extracted stock Nothing OS V3.2 (`system.img`, `s
 
 Upstream `sepolicy/vendor/file_contexts` already includes `same_process_hal_file:s0` labels for all 16 `libarcsoft_*.so`, `libcamxextension_night.so`, and `libcamxextension_algo.so`.
 
+
+### Additional Parity Fixes (verified on Spacewar NOS 5.0 vendor/odm)
+- **`properties/system.prop`**:
+  - Set `media.settings.xml=/vendor//etc/media_profiles_vendor.xml` (double slash so Qualcomm `libmedia` loads Spacewar's vendor camcorder profiles instead of falling back to generic `media_profiles_V1_0.xml`, fixing 0.6x/Macro video and 4K recording).
+  - Expanded `vendor.camera.aux.packagelist` to `org.codeaurora.snapcam,com.nothing.camera,com.nothing.ois.cal,com.tools.cit,com.tools.runin`.
+- **`configs/sysconfig/hiddenapi-whitelist-NTCamera.xml`** (installed by `device.mk` to `$(TARGET_COPY_OUT_SYSTEM)/etc/sysconfig/`):
+  - Added `<hidden-api-whitelisted-app package="com.nothing.camera" />` so re-signed builds allow Night Mode / Super-Resolution reflection into hidden `CameraMetadataNative.{set,getMetadataPtr}`.
+- **Device identity reminder**: Do not spoof `ro.product.model` (`A063`) or `ro.product.manufacturer` (`Nothing`) (or their `vendor` equivalents) — `libmorpho_MotionSensor` crashes (`SIGILL`) and ArcSoft Night Mode fails (`ARC_SN_Init -999` / `SIGSEGV`) otherwise.
 ## Notes
 - This repo contains **device tree source & commits only** (no prebuilt closed-source APKs committed).
 - Verified safe against Android 16/17 privapp/Treble/manifest rules; needs a ROM build and on-device testing (`0.6x`/`1x`/`2x`, dual-cam Portrait, `4K30`, Slo-Mo, Time-Lapse).
